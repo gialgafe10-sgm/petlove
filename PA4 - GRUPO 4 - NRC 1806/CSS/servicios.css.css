@@ -1,0 +1,563 @@
+/* ==========================================
+   RESET GENERAL Y PALETA DE COLORES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #000000;
+}
+
+:root {
+    --cyan-primary: #00ced1;    
+    --purple-light: #e6e6fa;    
+    --mint-green: #aadfd0;      
+    --bg-light: #f7f7f7;        
+    --neutro-gray: #4a5568;     
+    --placeholder-light: #e2e8f0; 
+}
+
+/* ==========================================
+   1. TOP BAR (Contacto Centralizado)
+   ========================================== */
+.top-bar {
+    background-color: var(--cyan-primary);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.top-bar-container {
+    width: 95%;
+    max-width: 1440px; 
+    margin: 0 auto;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 40px; 
+}
+
+.top-bar-left, .top-bar-right {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.top-bar-left span, 
+.top-bar-right span {
+    color: #ffffff !important; 
+}
+
+.icon-placeholder-inline {
+    width: 14px;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+/* ==========================================
+   2. HEADER & NAVBAR (Encaje Exacto y Limpio)
+   ========================================== */
+.main-header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    width: 95%;         
+    max-width: 1440px;  
+    margin: 0 auto;
+    height: 90px;       /* Ajustamos la franja blanca a una altura óptima */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 100%;       /* Ocupa el 100% de la franja blanca sin desbordar */
+}
+
+/* Encaje exacto: controlamos el tamaño con padding interno para que nunca se salga */
+.logo-img {
+    height: 100%;       
+    width: auto;
+    display: block;
+    padding: 8px 0;     /* Margen interno para que no sature los bordes de la franja */
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.navigation ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 25px;          
+}
+
+.navigation ul li a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.navigation ul li a:hover,
+.navigation ul li a.active {
+    color: var(--cyan-primary); 
+}
+
+.search-link {
+    display: flex;
+    align-items: center;
+}
+
+.icon-placeholder-search {
+    width: 18px;
+    height: 18px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ==========================================
+   3. SECCIÓN SERVICIOS 
+   ========================================== */
+.services-section {
+    background-color: #00dfd3;
+    padding: 50px 5% 80px 5%;
+    text-align: center;
+    color: #fff; /* Todo el texto base en blanco */
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.section-title {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #fff; /* Garantizado en blanco según pediste */
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    position: relative;
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Imagen de fondo colocada mediante código HTML (<img>) */
+.service-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.service-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.75));
+    z-index: 1;
+}
+
+/* Contenedor del texto dentro de la tarjeta de servicio */
+.service-card .card-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+    text-align: left;
+}
+
+.service-card h3 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Párrafo de información que se despliega al pasar el mouse */
+.service-card .service-desc {
+    font-size: 13px;
+    color: #e0f7f5;
+    line-height: 1.4;
+    margin-top: 8px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-desc {
+    opacity: 1;
+    max-height: 100px;
+}
+
+.service-card:hover .card-content {
+    transform: translateY(-5px);
+}
+
+/* === ESTILOS NUEVOS PARA EL BOTÓN DE RESERVA DE WHATSAPP === */
+.reserva-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px; /* Separación con las tarjetas */
+}
+
+.btn-reserva-wsp {
+    background-color: #ffffff; /* Botón blanco */
+    color: #00dfd3; /* Color turquesa de tu fondo para el texto */
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 50px; /* Forma de óvalo/píldora */
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-reserva-wsp:hover {
+    background-color: #0b2b40; /* Color oscuro complementario en el hover */
+    color: #ffffff; /* El texto cambia a blanco */
+    transform: translateY(-4px); /* Animación de elevación sutil */
+    box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   5. SECCIÓN ESTADÍSTICAS (CSS PURO CON ANIMACIÓN)
+   ========================================== */
+
+/* 1. Registramos las variables mágicas */
+@property --num-dog {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+@property --num-emergency {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+@property --num-cat {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+
+/* 2. Configuración de la sección */
+.stats-section {
+    background-color: #eef1f8;
+    padding: 100px 5%;
+    position: relative;
+    overflow: visible;
+}
+
+.stats-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 40px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 3. Inicializamos los contadores para que muestren 0 por defecto */
+.counter-dog {
+    counter-reset: num var(--num-dog);
+}
+.counter-dog::after {
+    content: counter(num);
+}
+
+.counter-emergency {
+    counter-reset: num var(--num-emergency);
+}
+.counter-emergency::after {
+    content: counter(num);
+}
+
+.counter-cat {
+    counter-reset: num var(--num-cat);
+}
+.counter-cat::after {
+    content: counter(num);
+}
+
+/* 4. ¡LA MAGIA! Las animaciones SOLO se activan cuando se hace :hover en la sección */
+.stats-section:hover .counter-dog {
+    animation: count-dog 2.5s ease-out forwards;
+}
+@keyframes count-dog {
+    from { --num-dog: 0; }
+    to { --num-dog: 17000; }
+}
+
+.stats-section:hover .counter-emergency {
+    animation: count-emergency 2.5s ease-out forwards;
+}
+@keyframes count-emergency {
+    from { --num-emergency: 0; }
+    to { --num-emergency: 3000; }
+}
+
+.stats-section:hover .counter-cat {
+    animation: count-cat 2.5s ease-out forwards;
+}
+@keyframes count-cat {
+    from { --num-cat: 0; }
+    to { --num-cat: 15000; }
+}
+
+/* 5. Estilos para las mascotas que se asoman por los costados */
+.pet-decor {
+    position: absolute;
+    bottom: 0;
+    height: 250px;
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+.pet-left {
+    left: -35px;
+    transform: rotate(5deg);
+}
+
+.pet-right {
+    right: -35px;
+    transform: rotate(-5deg);
+}
+
+/* Las mascotas también reaccionan al mismo hover */
+.stats-section:hover .pet-left {
+    transform: translateX(20px) translateY(-5px) rotate(0deg);
+}
+.stats-section:hover .pet-right {
+    transform: translateX(-20px) translateY(-5px) rotate(0deg);
+}
+
+@media (max-width: 1024px) {
+    .pet-decor {
+        display: none;
+    }
+}
+
+/* --- 6. SECCIÓN TESTIMONIOS (Capturas de Pantalla) --- */
+.testimonials-section {
+    background-color: #b5e8df;
+    padding: 80px 5%;
+}
+
+.testimonials-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.testimonials-left {
+    padding-right: 20px;
+}
+
+.testimonials-subtitle {
+    color: #000000;
+    font-size: 20px;
+    font-style: italic;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.testimonials-heading {
+    font-size: 34px;
+    color: #005f56;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.testimonials-captures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.testimonial-screenshot {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    background: #fff;
+}
+
+.testimonial-screenshot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
+   7. FOOTER (PIE DE PÁGINA CORREGIDO)
+   ========================================== */
+.footer {
+    background-color: #ffffff; /* Aseguramos fondo blanco limpio */
+    border-top: 1px solid #e4e7eb;
+    width: 100%;
+}
+
+.footer-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 48px;
+    padding-bottom: 38px;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1.2fr 0.9fr;
+    gap: 40px;
+    align-items: flex-start; /* Alinea los títulos de las columnas perfectamente arriba */
+}
+
+.footer-brand img {
+    width: 200px; /* Reducimos ligeramente para que encaje como en tu referencia */
+    height: auto;
+    margin-bottom: 14px;
+    display: block;
+}
+
+/* Control absoluto del texto en el footer para evitar colores por defecto */
+.footer-brand p,
+.footer-column p,
+.footer-column a {
+    color: #555555 !important; /* Un gris neutro suave idéntico a tu imagen */
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    text-decoration: none; /* !!! CLAVE: Esto elimina el subrayado azul de los enlaces */
+    display: block;
+    transition: color 0.3s ease;
+}
+
+/* Limitamos el ancho del texto del logo para que no se desparrame hacia la derecha */
+.footer-brand p {
+    max-width: 260px; 
+    text-align: left;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-column h3 {
+    color: #000000; /* Títulos bien oscuros y marcados */
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: capitalize; /* Asegura un formato limpio */
+}
+
+/* Efecto hover limpio para los enlaces */
+.footer-column a:hover {
+    color: #00ced1 !important; /* Cambia al turquesa de PetLove al pasar el mouse */
+}
+
+.footer-bottom {
+    padding: 20px;
+    border-top: 1px solid #e4e7eb;
+    color: #87909b;
+    text-align: center;
+    font-size: 12px;
+    background-color: #ffffff;
+}
+
+/* --- 8. ADAPTABILIDAD PARA DISPOSITIVOS MÓVILES --- */
+@media (max-width: 900px) {
+    .testimonials-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .testimonials-left {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    
+    .service-card .card-content {
+        text-align: center;
+    }
+}
